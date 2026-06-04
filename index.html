@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berry Mechanical Services | HVAC Heating & Cooling – North Shore MA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --primary: #011545;
+      --primary-container: #1a2b5a;
+      --secondary: #bc0000;
+      --secondary-container: #e41f13;
+      --surface: #fbf9f8;
+      --surface-alt: #f4f4f4;
+      --on-surface: #1b1c1c;
+      --on-surface-variant: #45464f;
+      --outline: #757680;
+      --outline-variant: #c5c6d0;
+      --divider: #dddddd;
+      --white: #ffffff;
+      --shadow-card: 0px 4px 12px rgba(0,0,0,0.05);
+      --radius: 4px;
+      --container: 1200px;
+      --gutter: 24px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; line-height: 24px; color: var(--on-surface); background: var(--surface); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    /* ── Layout Helpers ── */
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+    .section { padding: 80px 0; }
+    .section--alt { background: var(--surface-alt); }
+
+    /* ── Typography ── */
+    .display-lg { font-size: 48px; font-weight: 700; line-height: 56px; letter-spacing: -0.02em; color: var(--primary); }
+    .headline-md { font-size: 32px; font-weight: 700; line-height: 40px; color: var(--primary); }
+    .headline-sm { font-size: 24px; font-weight: 700; line-height: 32px; color: var(--primary); }
+    .body-lg { font-size: 18px; line-height: 28px; color: var(--on-surface-variant); }
+    .body-md { font-size: 16px; line-height: 24px; color: var(--on-surface-variant); }
+    .label-bold { font-size: 14px; font-weight: 700; line-height: 20px; letter-spacing: 0.05em; }
+    .section-label { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 8px; }
+
+    /* ── Buttons ── */
+    .btn { display: inline-block; padding: 12px 24px; border-radius: var(--radius); font-size: 14px; font-weight: 700; letter-spacing: 0.03em; line-height: 1; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--secondary); color: var(--white); }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-white { background: var(--white); color: var(--secondary); }
+    .btn-lg { padding: 16px 32px; font-size: 16px; }
+
+    /* ── Urgency Bar ── */
+    .urgency-bar { background: var(--secondary); color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-align: center; padding: 8px var(--gutter); }
+    .urgency-bar a { color: var(--white); text-decoration: underline; }
+
+    /* ── Top Contact Bar ── */
+    .top-bar { background: var(--primary); color: var(--white); padding: 8px 0; font-size: 13px; }
+    .top-bar .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .top-bar-left { display: flex; gap: 20px; align-items: center; }
+    .top-bar-right { display: flex; gap: 12px; align-items: center; }
+    .top-bar a { color: var(--white); opacity: 0.9; transition: opacity 0.2s; }
+    .top-bar a:hover { opacity: 1; }
+    .top-bar-icon { display: flex; align-items: center; gap: 6px; }
+    .open-now { background: #2E7D32; color: var(--white); padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+
+    /* ── Navigation ── */
+    nav { background: var(--white); border-bottom: 1px solid var(--divider); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--gutter); max-width: var(--container); margin: 0 auto; gap: 24px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-logo-mark { width: 40px; height: 40px; background: var(--primary); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
+    .nav-logo-mark svg { fill: var(--white); width: 24px; height: 24px; }
+    .nav-brand { font-size: 18px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+    .nav-brand span { display: block; font-size: 11px; font-weight: 400; color: var(--on-surface-variant); letter-spacing: 0.05em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { font-size: 13px; font-weight: 600; color: var(--on-surface); padding: 6px 10px; border-radius: var(--radius); transition: background 0.15s, color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { background: var(--surface-alt); color: var(--primary); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+    .nav-phone { font-size: 15px; font-weight: 700; color: var(--secondary); }
+
+    /* ── Hero ── */
+    .hero { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%); color: var(--white); padding: 80px 0; overflow: hidden; position: relative; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: url('images/hero-bg-pattern.svg') repeat; opacity: 0.03; pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 16px; }
+    .hero h1 { font-size: 48px; font-weight: 700; line-height: 56px; letter-spacing: -0.02em; color: var(--white); margin-bottom: 20px; }
+    .hero h1 span { color: #ffcc00; }
+    .hero-sub { font-size: 18px; line-height: 28px; color: rgba(255,255,255,0.82); margin-bottom: 32px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .hero-trust { display: flex; gap: 20px; flex-wrap: wrap; }
+    .hero-trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); }
+    .hero-trust-item svg { flex-shrink: 0; }
+    .hero-img-wrap { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .hero-img-wrap img { width: 100%; height: 420px; object-fit: cover; object-position: center top; }
+    .hero-badge { position: absolute; bottom: 20px; left: 20px; background: var(--white); border-radius: var(--radius); padding: 12px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .hero-badge-top { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .hero-badge-bot { font-size: 11px; color: var(--on-surface-variant); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ── Hours Bar ── */
+    .hours-bar { background: var(--primary-container); color: var(--white); padding: 16px 0; }
+    .hours-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hours-group { display: flex; gap: 32px; flex-wrap: wrap; }
+    .hours-item { font-size: 14px; }
+    .hours-item strong { display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 2px; }
+    .hours-emergency { display: flex; align-items: center; gap: 10px; }
+    .emergency-dot { width: 8px; height: 8px; background: #ff4444; border-radius: 50%; animation: pulse 1.5s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hours-emergency span { font-size: 14px; font-weight: 700; color: #ff9999; }
+
+    /* ── Who We Are ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-content .section-label { margin-bottom: 8px; }
+    .about-content h2 { margin-bottom: 20px; }
+    .about-content p { margin-bottom: 16px; color: var(--on-surface-variant); font-size: 16px; line-height: 26px; }
+    .about-checks { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+    .check-item { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--on-surface); }
+    .check-icon { width: 20px; height: 20px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .check-icon svg { width: 12px; height: 12px; fill: var(--white); }
+    .about-img { border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .about-img img { width: 100%; height: 440px; object-fit: cover; }
+
+    /* ── Services ── */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .service-card { background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow-card); transition: transform 0.2s, box-shadow 0.2s; }
+    .service-card:hover { transform: translateY(-2px); box-shadow: 0px 8px 24px rgba(0,0,0,0.09); }
+    .service-icon { width: 48px; height: 48px; background: var(--surface-alt); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .service-icon svg { width: 26px; height: 26px; stroke: var(--primary); fill: none; stroke-width: 2; }
+    .service-card h3 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+    .service-card p { font-size: 14px; line-height: 22px; color: var(--on-surface-variant); margin-bottom: 16px; }
+    .service-link { font-size: 14px; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 4px; }
+    .service-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+    /* ── Process Steps ── */
+    .steps-header { text-align: center; margin-bottom: 48px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+    .steps-grid::before { content: ''; position: absolute; top: 32px; left: calc(16.66% + 32px); right: calc(16.66% + 32px); height: 2px; background: var(--divider); }
+    .step { text-align: center; padding: 0 24px; }
+    .step-num { width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: var(--white); font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative; z-index: 1; }
+    .step h3 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+    .step p { font-size: 14px; line-height: 22px; color: var(--on-surface-variant); }
+
+    /* ── Quote Form ── */
+    .form-section-grid { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; }
+    .quote-form { background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow-card); }
+    .quote-form h2 { margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 13px; font-weight: 700; color: var(--on-surface); letter-spacing: 0.02em; }
+    .form-group input, .form-group select, .form-group textarea { padding: 10px 14px; border: 1px solid var(--divider); border-radius: var(--radius); font-family: inherit; font-size: 15px; color: var(--on-surface); background: var(--white); transition: border-color 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-checkboxes { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .form-checkboxes label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+    .contact-sidebar { background: var(--primary); color: var(--white); border-radius: var(--radius); padding: 32px; }
+    .contact-sidebar h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .contact-sidebar .sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+    .contact-phone-block { background: rgba(255,255,255,0.08); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+    .contact-phone-block svg { flex-shrink: 0; stroke: #ffcc00; fill: none; stroke-width: 2; width: 22px; height: 22px; }
+    .contact-phone-block .label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 2px; }
+    .contact-phone-block .number { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .guarantee-list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .guarantee-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.85); }
+    .guarantee-item svg { flex-shrink: 0; margin-top: 1px; stroke: #2ecc71; fill: none; stroke-width: 2.5; width: 16px; height: 16px; }
+    .sidebar-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 24px; margin-bottom: 12px; }
+
+    /* ── Brand Logos ── */
+    .brands-section { padding: 48px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+    .brands-label { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--outline); margin-bottom: 28px; }
+    .brands-row { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; }
+    .brand-logo { filter: grayscale(100%) opacity(0.55); transition: filter 0.25s; height: 48px; width: auto; object-fit: contain; }
+    .brand-logo:hover { filter: grayscale(0%) opacity(1); }
+
+    /* ── Why Berry ── */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+    .why-item { display: flex; gap: 16px; align-items: flex-start; }
+    .why-icon { width: 44px; height: 44px; background: var(--surface-alt); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .why-icon svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; stroke-width: 2; }
+    .why-item h4 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .why-item p { font-size: 13px; line-height: 20px; color: var(--on-surface-variant); }
+
+    /* ── Offers ── */
+    .offers-section { background: var(--secondary); padding: 64px 0; }
+    .offers-header { text-align: center; color: var(--white); margin-bottom: 36px; }
+    .offers-header h2 { color: var(--white); margin-bottom: 8px; }
+    .offers-header p { color: rgba(255,255,255,0.8); }
+    .offers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .offer-card { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.25); border-radius: var(--radius); padding: 32px; text-align: center; }
+    .offer-value { font-size: 48px; font-weight: 700; color: #ffdd57; margin-bottom: 4px; }
+    .offer-name { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+    .offer-desc { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 24px; line-height: 22px; }
+    .offer-disclaimer { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 12px; }
+
+    /* ── Testimonials ── */
+    .testimonials-header { text-align: center; margin-bottom: 16px; }
+    .reviews-meta { text-align: center; color: var(--on-surface-variant); font-size: 14px; margin-bottom: 40px; }
+    .reviews-meta strong { color: var(--on-surface); }
+    .stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card { background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-card); }
+    .testimonial-card .stars { font-size: 14px; margin-bottom: 12px; }
+    .testimonial-card p { font-size: 14px; line-height: 22px; color: var(--on-surface-variant); margin-bottom: 16px; font-style: italic; }
+    .reviewer { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .reviewer span { font-weight: 400; color: var(--on-surface-variant); }
+
+    /* ── Service Area ── */
+    .area-grid { display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: start; }
+    .area-content h2 { margin-bottom: 16px; }
+    .area-content p { color: var(--on-surface-variant); margin-bottom: 28px; }
+    .area-towns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+    .area-town { font-size: 14px; color: var(--on-surface); padding: 6px 0; border-bottom: 1px solid var(--divider); display: flex; align-items: center; gap: 6px; }
+    .area-town::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--secondary); flex-shrink: 0; }
+    .area-map { background: var(--surface-alt); border: 1px solid var(--divider); border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
+    .area-map svg { width: 64px; height: 64px; stroke: var(--outline); fill: none; stroke-width: 1.5; }
+    .area-map p { font-size: 14px; color: var(--outline); }
+
+    /* ── FAQ ── */
+    .faq-grid { max-width: 720px; margin: 48px auto 0; }
+    .faq-item { border-bottom: 1px solid var(--divider); }
+    .faq-question { width: 100%; background: none; border: none; text-align: left; font-family: inherit; font-size: 16px; font-weight: 600; color: var(--primary); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+    .faq-question svg { flex-shrink: 0; transition: transform 0.2s; stroke: var(--primary); fill: none; stroke-width: 2.5; width: 18px; height: 18px; }
+    .faq-question.open svg { transform: rotate(180deg); }
+    .faq-answer { font-size: 15px; line-height: 24px; color: var(--on-surface-variant); max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; }
+    .faq-answer.open { max-height: 300px; padding-bottom: 20px; }
+
+    /* ── CTA Banner ── */
+    .cta-banner { background: var(--primary); padding: 64px 0; text-align: center; }
+    .cta-banner h2 { color: var(--white); margin-bottom: 12px; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-bottom: 28px; font-size: 18px; }
+    .cta-phones { display: flex; justify-content: center; gap: 32px; margin-bottom: 28px; flex-wrap: wrap; }
+    .cta-phone { color: var(--white); }
+    .cta-phone .phone-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 4px; }
+    .cta-phone .phone-num { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+
+    /* ── Footer ── */
+    footer { background: #0a0f1e; color: rgba(255,255,255,0.7); padding: 56px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand { }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo-mark { width: 36px; height: 36px; background: var(--primary); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
+    .footer-logo-mark svg { fill: var(--white); width: 20px; height: 20px; }
+    .footer-logo-name { font-size: 16px; font-weight: 700; color: var(--white); }
+    .footer-brand p { font-size: 13px; line-height: 22px; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .social-btn { width: 34px; height: 34px; border-radius: var(--radius); background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .social-btn:hover { background: var(--secondary); }
+    .social-btn svg { width: 16px; height: 16px; fill: var(--white); }
+    .footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-contact-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px; }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; stroke: rgba(255,255,255,0.4); fill: none; stroke-width: 2; width: 14px; height: 14px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: rgba(255,255,255,0.4); }
+    .footer-bottom a { color: rgba(255,255,255,0.55); }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ── Mobile Menu Toggle ── */
+    .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--primary); border-radius: 2px; transition: all 0.2s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-img-wrap { max-width: 560px; }
+      .hero h1 { font-size: 38px; line-height: 46px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { order: -1; }
+      .about-img img { height: 300px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 48px 0; }
+      .display-lg, .hero h1 { font-size: 30px; line-height: 38px; }
+      .headline-md { font-size: 26px; line-height: 34px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--divider); padding: 16px var(--gutter); z-index: 200; }
+      .nav-inner { position: relative; }
+      .menu-toggle { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-section-grid { grid-template-columns: 1fr; }
+      .area-grid { grid-template-columns: 1fr; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; gap: 32px; }
+      .steps-grid::before { display: none; }
+      .top-bar { display: none; }
+      .brands-row { gap: 24px; }
+      .brand-logo { height: 36px; }
+      .cta-phones { gap: 16px; }
+      .cta-phone .phone-num { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Urgency Bar ── -->
+  <div class="urgency-bar">
+    🔴 &nbsp;24/7 EMERGENCY SERVICE AVAILABLE — Call Now: <a href="tel:9784311999">(978) 431-1999</a>
+  </div>
+
+  <!-- ── Top Contact Bar ── -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <div class="top-bar-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          42 North Street, Georgetown, MA
+        </div>
+        <a href="mailto:info@berrymechanical.com" class="top-bar-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@berrymechanical.com
+        </a>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:9784311999" style="font-weight:700;font-size:14px;">(978) 431-1999</a>
+        <a href="tel:9784321488" style="font-size:14px;">(978) 432-1488</a>
+        <span class="open-now">● Open Now</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="nav-brand">
+          Berry Mechanical
+          <span>Heating · Cooling · IAQ</span>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Heating</a>
+        <a href="#services">Cooling</a>
+        <a href="#services">Indoor Air</a>
+        <a href="#contact">Emergency</a>
+        <a href="#offers">Special Offers</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+
+      <div class="nav-cta">
+        <a href="tel:9784311999" class="nav-phone">(978) 431-1999</a>
+        <a href="#contact" class="btn btn-primary">Free Estimate</a>
+        <div class="menu-toggle" id="menuToggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">North Shore's Most Trusted HVAC Company</div>
+          <h1>Heating, Cooling &amp; <span>Air Quality</span> You Can Count On</h1>
+          <p class="hero-sub">Berry Mechanical Services delivers expert HVAC installation, repair, and maintenance across Georgetown and the North Shore — with same-day service and a 100% satisfaction guarantee.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary btn-lg">Get a Free Estimate</a>
+            <a href="tel:9784311999" class="btn btn-white btn-lg">Call (978) 431-1999</a>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Licensed &amp; Insured
+            </div>
+            <div class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              NATE Certified Techs
+            </div>
+            <div class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              24/7 Emergency Service
+            </div>
+            <div class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Satisfaction Guarantee
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="hero-img-wrap">
+            <img src="images/hero-tech.png" alt="Berry Mechanical technician servicing HVAC system" />
+            <div class="hero-badge">
+              <div class="hero-badge-top">25+ Years</div>
+              <div class="hero-badge-bot">Serving North Shore MA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Hours Bar ── -->
+  <div class="hours-bar">
+    <div class="container hours-inner">
+      <div class="hours-group">
+        <div class="hours-item">
+          <strong>Office Hours</strong>
+          Mon–Fri: 8am – 6pm
+        </div>
+        <div class="hours-item">
+          <strong>Saturday</strong>
+          8am – 2pm
+        </div>
+        <div class="hours-item">
+          <strong>Sunday</strong>
+          By Appointment
+        </div>
+      </div>
+      <div class="hours-emergency">
+        <div class="emergency-dot"></div>
+        <span>24/7 Emergency Service Available for Contract Customers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── About ── -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <div class="section-label">Who We Are</div>
+          <h2 class="headline-md">North Shore's Preferred Mechanical Services Team</h2>
+          <p>At Berry Mechanical Services, we treat every home and business like it's our own. Our licensed technicians provide worry-free service and 24/7 emergency support — because we know HVAC problems don't keep business hours.</p>
+          <p>With over two decades of experience, our family-based business has served thousands of North Shore homeowners in Georgetown, Boxford, Rowley, and beyond. We're not just technicians — we're your neighbors.</p>
+          <div class="about-checks">
+            <div class="check-item">
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="10 3 5 9 2 6" stroke-width="2" stroke="white" fill="none"/></svg></div>
+              Fully Licensed, Bonded &amp; Insured in Massachusetts
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="10 3 5 9 2 6" stroke-width="2" stroke="white" fill="none"/></svg></div>
+              NATE Certified Technicians
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="10 3 5 9 2 6" stroke-width="2" stroke="white" fill="none"/></svg></div>
+              Same-Day Service Available
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="10 3 5 9 2 6" stroke-width="2" stroke="white" fill="none"/></svg></div>
+              100% Satisfaction Guarantee
+            </div>
+            <div class="check-item">
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="10 3 5 9 2 6" stroke-width="2" stroke="white" fill="none"/></svg></div>
+              Clean Job Site Promise
+            </div>
+          </div>
+        </div>
+        <div class="about-img">
+          <img src="images/tech-customer.png" alt="Berry Mechanical technician with homeowner" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section class="section section--alt" id="services">
+    <div class="container">
+      <div class="section-label" style="text-align:center;">What We Do</div>
+      <h2 class="headline-md" style="text-align:center;">Complete Mechanical Services</h2>
+      <p style="text-align:center;max-width:560px;margin:12px auto 0;" class="body-md">From routine maintenance to full system replacements, our team handles every aspect of your home or commercial comfort system.</p>
+
+      <div class="services-grid">
+
+        <!-- Heating -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v6M8 6l4-4 4 4M12 22v-6M16 18l-4 4-4-4M2 12h6M6 8l-4 4 4 4M22 12h-6M18 16l4-4-4-4"/></svg>
+          </div>
+          <h3>Heating</h3>
+          <p>Gas furnaces, boilers, heat pumps, and ductless mini-split installation, repair, and maintenance by NATE-certified technicians.</p>
+          <a href="#contact" class="service-link">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+
+        <!-- Cooling -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <h3>Cooling</h3>
+          <p>Central AC, ductless systems, and heat pump solutions. We service all major brands and offer high-efficiency upgrades that lower your utility bills.</p>
+          <a href="#contact" class="service-link">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+
+        <!-- IAQ -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Indoor Air Quality</h3>
+          <p>Whole-home air purifiers, humidifiers, UV germicidal lights, and fresh air ventilation systems for a healthier living environment.</p>
+          <a href="#contact" class="service-link">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+
+        <!-- Emergency -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Emergency Service</h3>
+          <p>System down in the middle of winter? Our emergency response team is on call 24/7 for contract customers. Fast, fair, and reliable.</p>
+          <a href="tel:9784311999" class="service-link">Call Now <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+
+        <!-- Maintenance -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </div>
+          <h3>Maintenance Plans</h3>
+          <p>Annual tune-ups and multi-system maintenance agreements that extend equipment life, prevent costly breakdowns, and prioritize your service calls.</p>
+          <a href="#contact" class="service-link">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+
+        <!-- Equipment Sales -->
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Equipment Sales</h3>
+          <p>We carry and install top-rated brands including Carrier, Trane, Lennox, Bosch, and Mitsubishi Electric — with manufacturer warranty support.</p>
+          <a href="#contact" class="service-link">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Process ── -->
+  <section class="section">
+    <div class="container">
+      <div class="steps-header">
+        <div class="section-label">How It Works</div>
+        <h2 class="headline-md">Find Us a Process That Works For You</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Request a Quote</h3>
+          <p>Fill out our simple online form or call our office. We'll gather the details needed to give you an accurate, no-obligation estimate.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Schedule &amp; Confirm</h3>
+          <p>A Berry Mechanical coordinator will contact you to schedule at a convenient time. Our techs arrive on time, every time — or we make it right.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Quality Work, Done Right</h3>
+          <p>We complete the work cleanly and efficiently. Every job is inspected before we leave so you know it was done right the first time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quote Form + Contact ── -->
+  <section class="section section--alt" id="contact">
+    <div class="container">
+      <div class="form-section-grid">
+
+        <div class="quote-form">
+          <div class="section-label">Get Started Today</div>
+          <h2 class="headline-sm">Request a Free Estimate</h2>
+          <p class="body-md" style="margin-bottom:24px;">Fill out the form below and a Berry Mechanical representative will reach out within one business day.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" placeholder="John" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="(978) 555-0100" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Service Number</label>
+              <input type="text" placeholder="Contract / Equipment ID" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select>
+              <option value="">— Select a service —</option>
+              <option>Heating Repair</option>
+              <option>Cooling / AC Repair</option>
+              <option>New System Installation</option>
+              <option>Maintenance / Tune-Up</option>
+              <option>Indoor Air Quality</option>
+              <option>Emergency Service</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Contact Method</label>
+            <div class="form-checkboxes">
+              <label><input type="radio" name="contact_pref" value="morning" checked /> Morning</label>
+              <label><input type="radio" name="contact_pref" value="afternoon" /> Afternoon</label>
+              <label><input type="radio" name="contact_pref" value="evening" /> Evening</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Info</label>
+            <textarea placeholder="Describe your issue or what you're looking to have done..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Request</button>
+        </div>
+
+        <div class="contact-sidebar">
+          <h3>Need Help Fast?</h3>
+          <div class="sub">Reach us directly — no waiting on hold.</div>
+
+          <div class="contact-phone-block">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.93 10.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.88 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7 7.09a16 16 0 006 6l.89-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            <div>
+              <div class="label">Primary Office</div>
+              <div class="number"><a href="tel:9784311999" style="color:white;">(978) 431-1999</a></div>
+            </div>
+          </div>
+
+          <div class="contact-phone-block">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.93 10.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.88 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7 7.09a16 16 0 006 6l.89-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            <div>
+              <div class="label">Secondary Office</div>
+              <div class="number"><a href="tel:9784321488" style="color:white;">(978) 432-1488</a></div>
+            </div>
+          </div>
+
+          <div class="sidebar-label">The Berry Guarantee</div>
+          <div class="guarantee-list">
+            <div class="guarantee-item">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              All Licensed &amp; Insured Technicians
+            </div>
+            <div class="guarantee-item">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Transparent Up-Front Pricing
+            </div>
+            <div class="guarantee-item">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Satisfaction Guarantee
+            </div>
+            <div class="guarantee-item">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Clean Job Site Promise
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Brand Partners ── -->
+  <div class="brands-section">
+    <div class="container">
+      <div class="brands-label">Technology We Install &amp; Service</div>
+      <div class="brands-row">
+        <img src="images/carrier.png" alt="Carrier HVAC" class="brand-logo" />
+        <img src="images/american-standard.png" alt="American Standard HVAC" class="brand-logo" />
+        <img src="images/lennox.png" alt="Lennox HVAC" class="brand-logo" />
+        <img src="images/bosch.png" alt="Bosch Home Comfort" class="brand-logo" />
+        <img src="images/trane.png" alt="Trane HVAC" class="brand-logo" />
+        <img src="images/mitsubishi.png" alt="Mitsubishi Electric" class="brand-logo" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Why Berry ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label" style="text-align:center;">Why We're Different</div>
+      <h2 class="headline-md" style="text-align:center;">Why North Shore Residents Trust Berry</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Licensed &amp; Insured</h4>
+            <p>Every technician is fully licensed in Massachusetts, background checked, and insured for your complete peace of mind.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div>
+            <h4>Expert Technicians</h4>
+            <p>Our NATE Certified team undergoes ongoing training to stay current with every technology and manufacturer requirement.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div>
+            <h4>Transparent Pricing</h4>
+            <p>No surprise invoices. We provide flat-rate, up-front pricing before any work begins so you always know what to expect.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Same-Day Service</h4>
+            <p>We know comfort can't wait. Our dispatch team works to get a technician to your door the same day you call.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <h4>Energy Efficiency Focus</h4>
+            <p>We recommend high-efficiency systems and solutions that reduce your carbon footprint and lower your monthly energy bills.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h4>Local &amp; Family-Owned</h4>
+            <p>We're your neighbors. Berry Mechanical has been part of the North Shore community for over 25 years, and we plan to stay.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Special Offers ── -->
+  <div class="offers-section" id="offers">
+    <div class="container">
+      <div class="offers-header">
+        <div class="section-label" style="color:rgba(255,255,255,0.6);">Exclusive Web Specials</div>
+        <h2>Limited-Time Offers</h2>
+        <p>Save on the services you need most. Mention these offers when you call or submit your request online.</p>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-card">
+          <div class="offer-value">FREE</div>
+          <div class="offer-name">Free Home Estimate</div>
+          <div class="offer-desc">Thinking about a new HVAC system? Get a comprehensive in-home evaluation with zero cost or obligation. Compare options and get our best price.</div>
+          <a href="#contact" class="btn btn-white btn-lg" style="display:block;">Claim Offer</a>
+          <div class="offer-disclaimer">* New installations only. Cannot be combined with other offers.</div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-value">$59</div>
+          <div class="offer-name">Cooling Tune-Up</div>
+          <div class="offer-desc">Keep your AC running at peak efficiency all summer long with a 21-point precision tune-up. Includes refrigerant check and filter inspection.</div>
+          <a href="#contact" class="btn btn-white btn-lg" style="display:block;">Book Now</a>
+          <div class="offer-disclaimer">* Seasonal pricing. Valid through September 30th.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Testimonials ── -->
+  <section class="section section--alt" id="reviews">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="section-label">What Our Neighbors Are Saying</div>
+        <h2 class="headline-md">4.9 Stars on Google Reviews</h2>
+      </div>
+      <div class="reviews-meta">
+        <span class="stars">★★★★★</span>&nbsp;&nbsp;
+        <strong>4.9</strong> average rating based on <strong>312 verified reviews</strong>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Berry Mechanical is the only company I'll ever call. They installed our new Carrier system two years ago and the difference in our energy bills is incredible. The technicians were professional, clean, and fast."</p>
+          <div class="reviewer">— Linda P. <span>· Georgetown, MA</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Our furnace died on a Saturday night in January. Berry had a tech at our house by 9am Sunday morning. He diagnosed the problem quickly and had us warm again before noon. I highly recommend them for emergency service."</p>
+          <div class="reviewer">— Tom R. <span>· Boxford, MA</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The annual maintenance plan is absolutely worth it. They catch small issues before they become expensive problems. Great communication, always on time, and never tries to upsell me on things I don't need."</p>
+          <div class="reviewer">— Lisa F. <span>· Rowley, MA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service Area ── -->
+  <section class="section" id="area">
+    <div class="container">
+      <div class="area-grid">
+        <div class="area-content">
+          <div class="section-label">Serving the North Shore</div>
+          <h2 class="headline-md">Our Service Area</h2>
+          <p>We proudly serve Georgetown and the surrounding North Shore communities. Not sure if we cover your area? Call us and we'll let you know right away.</p>
+          <div class="area-towns">
+            <div class="area-town">Georgetown</div>
+            <div class="area-town">Beverly</div>
+            <div class="area-town">Boxford</div>
+            <div class="area-town">Amesbury</div>
+            <div class="area-town">Rowley</div>
+            <div class="area-town">Middleton</div>
+            <div class="area-town">Ipswich</div>
+            <div class="area-town">Topsfield</div>
+            <div class="area-town">Newburyport</div>
+            <div class="area-town">Haverhill</div>
+            <div class="area-town">Groveland</div>
+            <div class="area-town">West Newbury</div>
+          </div>
+          <div style="margin-top:28px;">
+            <a href="#contact" class="btn btn-primary">Check My Address</a>
+          </div>
+        </div>
+        <div class="area-map">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>North Shore, MA</p>
+          <p style="font-size:12px;text-align:center;padding:0 20px;">Interactive map coming soon.<br/>Call us to confirm service availability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="section-label">Common Questions</div>
+        <h2 class="headline-md">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you offer financing for new HVAC systems?
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Yes! We work with several financing partners to offer flexible payment plans with low monthly payments. Ask your Berry Mechanical estimator about current financing promotions during your free in-home estimate.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How often should I service my HVAC system?
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">We recommend a tune-up twice per year — once in spring for your cooling system, and once in fall for your heating system. Regular maintenance extends equipment life, maintains warranty coverage, and helps prevent unexpected breakdowns.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What brands of equipment do you install?
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">We are certified installers for Carrier, Trane, Lennox, Bosch Home Comfort, American Standard, and Mitsubishi Electric. We'll help you choose the right system for your home and budget during your free estimate.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you offer emergency service on weekends?
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Emergency service is available 24/7 for customers on our maintenance plans. For non-contract customers, we offer weekend service during regular office hours (Saturday 8am–2pm). Call our main line to speak with a dispatcher anytime.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Are your technicians background checked?
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Absolutely. Every Berry Mechanical technician undergoes a thorough background check, drug screening, and is fully licensed and insured in the Commonwealth of Massachusetts before stepping into any customer's home.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ── -->
+  <div class="cta-banner">
+    <div class="container">
+      <h2 class="headline-md" style="color:white;margin-bottom:12px;">Ready to Restore Your Comfort?</h2>
+      <p>Our team is standing by. Reach us by phone or schedule online — whichever is easiest for you.</p>
+      <div class="cta-phones">
+        <div class="cta-phone">
+          <div class="phone-label">Main Office</div>
+          <div class="phone-num"><a href="tel:9784311999" style="color:white;">(978) 431-1999</a></div>
+        </div>
+        <div class="cta-phone">
+          <div class="phone-label">Service Office</div>
+          <div class="phone-num"><a href="tel:9784321488" style="color:white;">(978) 432-1488</a></div>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary btn-lg">Schedule Service Now</a>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-mark">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="footer-logo-name">Berry Mechanical</div>
+          </div>
+          <p>Providing the North Shore with reliable expert mechanical services since 1999. Family owned and operated.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Google">
+              <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Browse</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Heating</a></li>
+            <li><a href="#services">Cooling</a></li>
+            <li><a href="#services">Indoor Air Quality</a></li>
+            <li><a href="#services">Emergency Service</a></li>
+            <li><a href="#services">Maintenance Plans</a></li>
+            <li><a href="#services">Equipment Sales</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            42 North Street<br/>Georgetown, MA 01833
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.93 10.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.88 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7 7.09a16 16 0 006 6l.89-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            <div><a href="tel:9784311999">(978) 431-1999</a><br/><a href="tel:9784321488">(978) 432-1488</a></div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@berrymechanical.com">info@berrymechanical.com</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2024 Berry Mechanical Services, Inc. All rights reserved. MA License #CS-123456</span>
+        <div style="display:flex;gap:20px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const isOpen = answer.classList.contains('open');
+        document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-question.open').forEach(b => b.classList.remove('open'));
+        if (!isOpen) {
+          answer.classList.add('open');
+          btn.classList.add('open');
+        }
+      });
+    });
+
+    // Smooth active nav link
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+</body>
+</html>
